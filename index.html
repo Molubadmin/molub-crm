@@ -348,7 +348,8 @@ const USUARIOS = [
   { user:'susana.rosas',  pass:'Susana@CRM1',  nombre:'Susana Rosas' },
   { user:'arlette.alva',  pass:'Arlette@CRM2', nombre:'Arlette Alva' },
   { user:'sergio.corral', pass:'Sergio@CRM3',  nombre:'Sergio Corral' },
-  { user:'yuri.orozco',   pass:'Yuri@CRM4',    nombre:'Yuri Orozco' }
+  { user:'yuri.orozco',   pass:'Yuri@CRM4',    nombre:'Yuri Orozco' },
+  { user:'nancy.martin',  pass:'Nmdc#7Hq4Lz2', nombre:'Nancy Martin del Campo Herrera' }
 ];
 
 const SESSION_KEY = 'molub_session';
@@ -374,8 +375,13 @@ function doLogout(){
   document.getElementById('loginPass').value='';
   allOrders=[];filteredOrders=[];
 }
+// Solo restaura la sesión si el usuario sigue en la lista USUARIOS
 function checkSession(){
-  try{const s=JSON.parse(localStorage.getItem(SESSION_KEY));if(s&&s.nombre){initSession(s.nombre);return;}}catch{}
+  try{
+    const s=JSON.parse(localStorage.getItem(SESSION_KEY));
+    if(s&&s.user&&USUARIOS.some(x=>x.user===s.user)){initSession(s.nombre);return;}
+    localStorage.removeItem(SESSION_KEY);
+  }catch{}
 }
 
 let allOrders=[],filteredOrders=[],currentOrder=null,currentIdx=-1,estadoSeleccionado=null;
